@@ -1,0 +1,10 @@
+FROM python:3.14.0-alpine3.22
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY /src/client.py .
+
+CMD ["python", "client.py"]
